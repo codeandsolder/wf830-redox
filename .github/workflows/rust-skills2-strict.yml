@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@24a9133bfb0b2f986e3800b6b56e6683ab7c30de # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@00e32f853ee9600da6ac77477ccf4117b57ddced # main
     with:
       cargo-args: "--locked --workspace --all-targets --all-features"
 
@@ -23,7 +23,7 @@ jobs:
     name: WF830 strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@34fc0b62e0ce19a21b6fd92acc34535107967a26 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@f0c8ce7c5ae7c5a2bdbd8e119f330826f4e7fe92 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
